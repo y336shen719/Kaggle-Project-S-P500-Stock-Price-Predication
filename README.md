@@ -1,0 +1,10 @@
+This project is built around the ongoing Kaggle competition “Hull Tactical – Market Prediction”. The challenge asks participants to predict the next-day return of the S&P 500 index and to convert those predictions into a trading strategy that seeks positive excess returns while controlling portfolio risk.
+The main training file, train.csv, contains several decades of daily U.S. equity-market data. Each row corresponds to a trading day identified by a ‘date_id’, with hundreds of anonymized features grouped into families such as market-dynamics (M), macro-economic (E), interest-rate (I), valuation (P), volatility (V), sentiment (S), momentum (MOM), and binary dummy variables (D). The prediction target is ‘forward_returns’, defined as the return from buying the S&P 500 and selling it one day later; 
+The file also includes the contemporaneous federal funds rate as a proxy for the risk-free rate.
+
+The competition uses a custom risk-adjusted performance metric, implemented in baseline notebooks as an adjusted-Sharpe-style score computed from a simulated daily trading strategy, and classified on Kaggle as a “custom metric.”
+
+The competition runs in two phases: a model-training phase using historical data, and a forecasting phase using future, real-time data. After submissions close, a forecasting phase begins in which a second set of roughly 180 trading days of fresh S&P 500 data is collected after the deadline; final rankings will be based on models’ performance on this out-of-sample period.
+
+However, the competition’s 180-day live test window will finish after the CS680 course deadline, so the official private leaderboard will not be available when this project is due. To obtain an immediately observable, out-of-sample benchmark for the final project, we therefore reserve the last 180 trading days of the provided train.csv as our project test set, and use all earlier dates exclusively for training.
+<img width="432" height="402" alt="image" src="https://github.com/user-attachments/assets/f8af25ff-18ff-4211-911d-02c97c9241cc" />
